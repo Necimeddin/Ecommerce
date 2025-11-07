@@ -8,6 +8,7 @@ namespace Yeni_Porto_Demo.Areas.Admin.Controllers
     [Area("Admin")]
     public class MenuController : Controller
     {
+        //salama test
         private readonly MyDbContext _db;
         public MenuController(MyDbContext db)
         {
