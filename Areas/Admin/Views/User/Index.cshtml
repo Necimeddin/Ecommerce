@@ -1,0 +1,33 @@
+﻿@model IEnumerable<User>
+
+<h2>İstifadəçilər</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Yeni İstifadəçi Əlavə Et</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Email</th>
+            <th>Aktiv</th>
+            <th>Rollar</th>
+            <th>Əməliyyatlar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Username</td>
+                <td>@user.Email</td>
+                <td>@(user.IsActive ? "✅" : "❌")</td>
+                <td>
+                    @string.Join(", ", user.UserRoles.Select(ur => ur.Role.Name))
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-warning">Dəyiş</a>
+                    <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

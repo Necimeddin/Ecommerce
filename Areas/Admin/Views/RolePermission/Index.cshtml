@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Role>
+
+<h2>Rollar və icazələr</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Rol adı</th>
+            <th>Icazələr</th>
+            <th>Əməliyyat</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var role in Model)
+        {
+            <tr>
+                <td>@role.Name</td>
+                <td>
+                    @if (role.RolePermissions != null && role.RolePermissions.Any())
+                    {
+                        <span>@string.Join(", ", role.RolePermissions.Select(rp => rp.Permission.Name))</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Heç bir icazə təyin edilməyib</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@role.Id" class="btn btn-sm btn-primary">
+                        İcazələri idarə et
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

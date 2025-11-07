@@ -1,0 +1,73 @@
+﻿@model Product
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Add New Product</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Price" class="form-label">Price</label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="OldPrice" class="form-label">Old Price</label>
+                <input asp-for="OldPrice" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StockCount" class="form-label">Stock Count</label>
+            <input asp-for="StockCount" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="CategoryId" class="form-select" asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name"))">
+                <option value="">-- Select Category --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Əsas şəkil</label>
+            <input asp-for="Photo" type="file" accept="image/*" class="form-control" />
+            <span asp-validation-for="Photo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Əlavə şəkillər (Gallery)</label>
+            <input asp-for="Photos" type="file" multiple accept="image/*" class="form-control" />
+            <small class="text-muted">Birdən çox şəkil seçmək üçün Ctrl və ya Shift bas.</small>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsHot" class="form-check-input" />
+            <label asp-for="IsHot" class="form-check-label">Is Hot</label>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsSale" class="form-check-input" />
+            <label asp-for="IsSale" class="form-check-label">Is Sale</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Create</button>
+    </form>
+</div>

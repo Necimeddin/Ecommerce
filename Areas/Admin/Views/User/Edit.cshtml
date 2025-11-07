@@ -1,0 +1,42 @@
+﻿@model User
+@{
+    var roles = ViewBag.Roles as List<Role>;
+    var selected = ViewBag.SelectedRoles as List<int>;
+}
+
+<h2>İstifadəçi Dəyiş</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Username">İstifadəçi Adı</label>
+        <input asp-for="Username" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="form-group form-check mt-2">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label">Aktiv</label>
+    </div>
+
+    <div class="form-group mt-3">
+        <label>Rollar</label><br />
+        @foreach (var role in roles)
+        {
+            <div class="form-check form-check-inline">
+                <input type="checkbox" name="selectedRoles" value="@role.Id"
+                       class="form-check-input" @(selected.Contains(role.Id) ? "checked" : "") />
+                <label class="form-check-label">@role.Name</label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Yadda Saxla</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Geri</a>
+</form>

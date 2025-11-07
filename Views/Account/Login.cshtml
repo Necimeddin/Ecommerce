@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+    <h2 class="text-center mb-4">Daxil ol</h2>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Şifrə</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Daxil ol</button>
+
+        <div class="text-center mt-3">
+            <span>Hesabın yoxdur?</span>
+            <a asp-action="Register" class="text-decoration-none">Qeydiyyatdan keç</a>
+        </div>
+    </form>
+</div>

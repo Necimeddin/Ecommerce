@@ -1,0 +1,17 @@
+﻿@model Role
+
+<h2>Rol Dəyiş</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Name">Rol Adı</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Yadda Saxla</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Geri</a>
+</form>

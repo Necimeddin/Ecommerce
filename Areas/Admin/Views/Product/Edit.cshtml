@@ -1,0 +1,90 @@
+﻿@model Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Edit Product</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Price" class="form-label">Price</label>
+                <input asp-for="Price" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="OldPrice" class="form-label">Old Price</label>
+                <input asp-for="OldPrice" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StockCount" class="form-label">Stock Count</label>
+            <input asp-for="StockCount" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="CategoryId" class="form-select" asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name"))"></select>
+        </div>
+
+        <!-- Əsas şəkil -->
+        <div class="mb-3">
+            <label class="form-label">Əsas şəkil (Main Image)</label><br />
+            <img src="~/assets/images/demoes/demo1/products/@Model.Image"
+                 width="150" height="120" class="img-thumbnail mb-2" />
+            <input asp-for="Photo" type="file" accept="image/*" class="form-control" />
+        </div>
+
+        <!-- Əlavə şəkillər -->
+        <div class="mb-3">
+            <label class="form-label">Əlavə şəkillər (Gallery)</label>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+                @if (Model.ProductImages != null && Model.ProductImages.Any())
+                {
+                    foreach (var img in Model.ProductImages)
+                    {
+                        <div class="position-relative">
+                            <img src="~/assets/images/products/@img.ImageUrl"
+                                 width="100" height="100" class="img-thumbnail" />
+                            <a asp-action="DeleteImage"
+                               asp-route-id="@img.Id"
+                               class="btn btn-sm btn-danger position-absolute top-0 end-0"
+                               title="Sil">
+                                <i class="fas fa-times"></i>
+                            </a>
+                        </div>
+                    }
+                }
+            </div>
+            <input asp-for="Photos" type="file" multiple accept="image/*" class="form-control" />
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsHot" class="form-check-input" />
+            <label asp-for="IsHot" class="form-check-label"></label>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsSale" class="form-check-input" />
+            <label asp-for="IsSale" class="form-check-label"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+    </form>
+</div>

@@ -1,0 +1,13 @@
+﻿@model Role
+
+<h2>Rol Sil</h2>
+
+<div>
+    <p><strong>@Model.Name</strong> rolunu silmək istədiyinizə əminsiniz?</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Bəli, sil</button>
+        <a asp-action="Index" class="btn btn-secondary">Xeyr</a>
+    </form>
+</div>

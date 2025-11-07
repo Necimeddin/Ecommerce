@@ -1,0 +1,29 @@
+﻿@{
+    var role = ViewBag.Role as Role;
+    var allPermissions = ViewBag.AllPermissions as List<Permission>;
+    var selectedPermissions = ViewBag.SelectedPermissions as List<int>;
+}
+
+<h2>@role.Name rolu üçün icazələr</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="roleId" value="@role.Id" />
+
+    <div class="form-group">
+        @foreach (var perm in allPermissions)
+        {
+            <div class="form-check">
+                <input type="checkbox"
+                       class="form-check-input"
+                       name="selectedPermissions"
+                       value="@perm.Id"
+                       @(selectedPermissions.Contains(perm.Id) ? "checked" : "") />
+
+                <label class="form-check-label">@perm.Name (@perm.Key)</label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Yadda Saxla</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Geri</a>
+</form>

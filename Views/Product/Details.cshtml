@@ -1,0 +1,432 @@
+﻿@Model.Reviews.Count
+@Model.Reviews.FirstOrDefault()?.Name
+@using Yeni_Porto_Demo.ViewModels
+@model ProductDetailsVM
+
+<div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb-nav">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")"><i class="icon-home"></i></a></li>
+            <li class="breadcrumb-item"><a href="#">Products</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <!-- Product Single -->
+    <div class="product-single-container product-single-default">
+        <div class="row">
+            <!-- Product Images -->
+
+            <div class="col-lg-5 col-md-6 product-single-gallery">
+                <div class="product-slider-container">
+                    <div class="product-single-carousel owl-carousel owl-theme show-nav-hover">
+                        @foreach (var image in Model.Images)
+                        {
+                            <div class="product-item">
+                                <img class="product-single-image"
+                                     src="@Url.Content("~/assets/images/products/" + image)"
+                                     data-zoom-image="@Url.Content("~/assets/images/products/" + image)"
+                                     width="468" height="468"
+                                     alt="@Model.Name" />
+                            </div>
+                        }
+                    </div>
+
+                    <span class="prod-full-screen">
+                        <i class="icon-plus"></i>
+                    </span>
+
+                    <div class="prod-thumbnail owl-dots">
+                        @foreach (var image in Model.Thumbnails)
+                        {
+                            <div class="owl-dot">
+                                <img src="@Url.Content("~/assets/images/products/" + image)"
+                                     width="110" height="110"
+                                     alt="product-thumbnail" />
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="col-lg-7 col-md-6 product-single-details">
+                <h1 class="product-title">@Model.Name</h1>
+
+                <div class="price-box">
+                    @if (Model.OldPrice.HasValue)
+                    {
+                        <span class="old-price">$@Model.OldPrice</span>
+                    }
+                    <span class="new-price">$@Model.Price</span>
+                </div>
+
+                <div class="product-desc">
+                    <p>
+                        Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris
+                        placerat eleifend leo.
+                    </p>
+                </div>
+
+                <ul class="single-info-list">
+                    <li>
+                        SKU:
+                        <strong>654613612</strong>
+                    </li>
+
+                    <li>
+                        TAGs:
+                        <strong><a href="#" class="product-category">CLOTHES</a></strong>,
+                        <strong><a href="#" class="product-category">SWEATER</a></strong>
+                    </li>
+                </ul>
+
+                <!-- Filters -->
+                <div class="product-filters-container">
+                    <div class="product-single-filter">
+                        <label class="font2">Color:</label>
+                        <ul class="config-size-list config-color-list config-filter-list">
+                            <li class="">
+                                <a href="javascript:;" class="filter-color border-0" style="background-color: rgb(1, 136, 204);"></a>
+                            </li>
+                            <li class="">
+                                <a href="javascript:;" class="filter-color border-0 initial disabled" style="background-color: rgb(221, 181, 119);"></a>
+                            </li>
+                            <li class="">
+                                <a href="javascript:;" class="filter-color border-0" style="background-color: rgb(96, 133, 165);"></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="product-single-filter">
+                        <label class="font2">Size:</label>
+                        <ul class="config-size-list">
+                            <li class=""><a href="javascript:;" class="d-flex align-items-center justify-content-center">L</a></li>
+                            <li class=""><a href="javascript:;" class="d-flex align-items-center justify-content-center">M</a></li>
+                            <li class=""><a href="javascript:;" class="d-flex align-items-center justify-content-center">S</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="product-single-filter">
+                        <label></label>
+                        <a class="font1 text-uppercase clear-btn" href="#">Clear</a>
+                    </div>
+                    <!---->
+                </div>
+
+                <!-- Add to Cart -->
+                <form asp-controller="Basket" asp-action="Add" method="post" class="product-action d-flex align-items-center gap-2">
+                    <input type="hidden" name="ProductId" value="@Model.Id" />
+                    <input type="hidden" name="Name" value="@Model.Name" />
+                    <input type="hidden" name="Price" value="@Model.Price" />
+                    <input type="hidden" name="Image" value="@Model.Image" />
+
+                    <div class="product-single-qty">
+                        <input name="Quantity" class="horizontal-quantity form-control" type="number" value="1" min="1" max="@Model.StockCount" />
+                    </div>
+
+                    <button type="submit" class="btn btn-dark">Add to Basket</button>
+                </form>
+
+
+                <!-- Ratings -->
+                <div class="ratings-container mt-2">
+                    <div class="product-ratings">
+                        <span class="ratings" style="width:@Model.Rating%"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="product-single-tabs mt-4">
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="product-tab-desc" data-toggle="tab" href="#product-desc-content" role="tab" aria-controls="product-desc-content" aria-selected="true">Description</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" id="product-tab-size" data-toggle="tab" href="#product-size-content" role="tab" aria-controls="product-size-content" aria-selected="true">Size Guide</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" id="product-tab-tags" data-toggle="tab" href="#product-tags-content" role="tab" aria-controls="product-tags-content" aria-selected="false">
+                    Additional
+                    Information
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" id="product-tab-reviews" data-toggle="tab" href="#product-reviews-content"
+                   role="tab" aria-controls="product-reviews-content" aria-selected="false">
+                    Reviews (@Model.Reviews.Count)
+                </a>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="product-desc-content" role="tabpanel" aria-labelledby="product-tab-desc">
+                <div class="product-desc-content">
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, nostrud ipsum consectetur sed do, quis nostrud exercitation ullamco laboris
+                        nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.
+                    </p>
+                    <ul>
+                        <li>
+                            Any Product types that You want - Simple, Configurable
+                        </li>
+                        <li>
+                            Downloadable/Digital Products, Virtual Products
+                        </li>
+                        <li>
+                            Inventory Management with Backordered items
+                        </li>
+                    </ul>
+                    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>
+                </div>
+                <!-- End .product-desc-content -->
+            </div>
+            <!-- End .tab-pane -->
+
+            <div class="tab-pane fade" id="product-size-content" role="tabpanel" aria-labelledby="product-tab-size">
+                <div class="product-size-content">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <img src="~/assets/images/products/single/body-shape.png" alt="body shape" width="217" height="398">
+                        </div>
+                        <!-- End .col-md-4 -->
+
+                        <div class="col-md-8">
+                            <table class="table table-size">
+                                <thead>
+                                    <tr>
+                                        <th>SIZE</th>
+                                        <th>CHEST (in.)</th>
+                                        <th>WAIST (in.)</th>
+                                        <th>HIPS (in.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>XS</td>
+                                        <td>34-36</td>
+                                        <td>27-29</td>
+                                        <td>34.5-36.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>S</td>
+                                        <td>36-38</td>
+                                        <td>29-31</td>
+                                        <td>36.5-38.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M</td>
+                                        <td>38-40</td>
+                                        <td>31-33</td>
+                                        <td>38.5-40.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>L</td>
+                                        <td>40-42</td>
+                                        <td>33-36</td>
+                                        <td>40.5-43.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>XL</td>
+                                        <td>42-45</td>
+                                        <td>36-40</td>
+                                        <td>43.5-47.5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>XLL</td>
+                                        <td>45-48</td>
+                                        <td>40-44</td>
+                                        <td>47.5-51.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- End .row -->
+                </div>
+                <!-- End .product-size-content -->
+            </div>
+            <!-- End .tab-pane -->
+
+            <div class="tab-pane fade" id="product-tags-content" role="tabpanel" aria-labelledby="product-tab-tags">
+                <table class="table table-striped mt-2">
+                    <tbody>
+                        <tr>
+                            <th>Weight</th>
+                            <td>23 kg</td>
+                        </tr>
+
+                        <tr>
+                            <th>Dimensions</th>
+                            <td>12 × 24 × 35 cm</td>
+                        </tr>
+
+                        <tr>
+                            <th>Color</th>
+                            <td>Black, Green, Indigo</td>
+                        </tr>
+
+                        <tr>
+                            <th>Size</th>
+                            <td>Large, Medium, Small</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-pane fade" id="product-reviews-content" role="tabpanel" aria-labelledby="product-tab-reviews">
+                <div class="product-reviews-content">
+                    <h3 class="reviews-title">@Model.Reviews.Count review(s) for @Model.Name</h3>
+                    <div class="comment-list">
+                        @foreach (var review in Model.Reviews)
+                        {
+                            <div class="comments d-flex mb-3">
+                                <!-- ŞƏKİL -->
+                                <div class="comment-avatar mr-3">
+                                    <img src="@(string.IsNullOrEmpty(review.Image) ? "/assets/images/clients/client1.png" : review.Image)"
+                                         alt="@review.Name"
+                                         class="rounded-circle"
+                                         width="60"
+                                         height="60" />
+                                </div>
+
+                                <!-- MƏTN -->
+                                <div class="comment-block flex-grow-1">
+                                    <div class="comment-header">
+                                        <span class="comment-by">
+                                            <strong>@review.Name</strong> – @review.Date.ToShortDateString()
+                                        </span>
+                                        <div class="ratings-container float-sm-right">
+                                            <div class="product-ratings">
+                                                <span class="ratings" style="width:@($"{review.Rating}%")"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="comment-content mt-1">
+                                        <p>@review.Comment</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Add Review Form -->
+                    <div class="add-product-review mt-3">
+                        <h3 class="review-title">Add a review</h3>
+                        <form asp-action="AddReview" method="post">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" name="Name" class="form-control" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="Email" class="form-control" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Comment</label>
+                                <textarea name="Comment" class="form-control" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Rating</label>
+                                <select name="Rating" class="form-control">
+                                    <option value="20">1 Star</option>
+                                    <option value="40">2 Stars</option>
+                                    <option value="60">3 Stars</option>
+                                    <option value="80">4 Stars</option>
+                                    <option value="100">5 Stars</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    @if (Model.RelatedProducts != null && Model.RelatedProducts.Any())
+    {
+        <div class="products-section pt-0">
+            <h2 class="section-title">Related Products</h2>
+
+            <div class="products-slider 5col owl-carousel owl-theme dots-top dots-small">
+                @foreach (var item in Model.RelatedProducts)
+                {
+                    <div class="product-default inner-quickview inner-icon">
+                        <figure class="img-effect">
+                            <a href="@Url.Action("Details", "Product", new { id = item.Id })">
+                                <img src="~/assets/images/products/@item.Image" width="205" height="205" alt="@item.Name" />
+                            </a>
+                            <div class="btn-icon-group">
+                                <a href="@Url.Action("Details", "Product", new { id = item.Id })" class="btn-icon btn-add-cart">
+                                    <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            <a href="#" class="btn-quickview" title="Quick View">Quick View</a>
+                        </figure>
+
+                        <div class="product-details">
+                            <div class="category-wrap">
+                                <div class="category-list">
+                                    <a href="#" class="product-category">@item.Category?.Name</a>
+                                </div>
+                                <a href="#" title="Wishlist" class="btn-icon-wish">
+                                    <i class="icon-heart"></i>
+                                </a>
+                            </div>
+
+                            <h3 class="product-title">
+                                <a href="@Url.Action("Details", "Product", new { id = item.Id })">@item.Name</a>
+                            </h3>
+
+                            <div class="price-box">
+                                <span class="product-price">$@item.Price</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    <hr class="mt-0 m-b-5" />
+</div>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function () {
+            $(".product-action").on("submit", function (e) {
+                e.preventDefault();
+                var form = $(this);
+                $.ajax({
+                    url: form.attr("action"),
+                    method: form.attr("method"),
+                    data: form.serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            $(".cart-count").text(response.count);
+                            Swal.fire({
+                                title: "Uğurla əlavə olundu!",
+                                text: "Məhsul səbətə əlavə edildi.",
+                                icon: "success",
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("Xəta", "Əlavə etmək alınmadı!", "error");
+                    }
+                });
+            });
+        });
+    </script>
+}

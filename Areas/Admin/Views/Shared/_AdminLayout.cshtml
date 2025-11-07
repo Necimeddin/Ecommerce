@@ -1,0 +1,191 @@
+﻿@using Microsoft.EntityFrameworkCore
+@inject MyDbContext _db
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    var userPermissions = User.Claims.Where(c => c.Type == "Permission").Select(c => c.Value).ToList();
+
+    var menus = _db.Menus
+        .Include(m => m.Children)
+        .Where(m => m.ParentId == null &&
+               (m.PermissionKey == null || userPermissions.Contains(m.PermissionKey)))
+        .ToList();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Admin Panel</title>
+
+    <link href="~/admin/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="~/admin/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    @RenderSection("styles", false)
+</head>
+
+<body id="page-top">
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center"
+               asp-area="Admin" asp-controller="Home" asp-action="Index">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Admin Panel</div>
+            </a>
+
+            <hr class="sidebar-divider my-0" />
+
+            <!-- Home -->
+            <li class="nav-item active">
+                <a class="nav-link" asp-area="Admin" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider" />
+
+            @foreach (var menu in menus)
+            {
+                var collapseId = "collapse_" + menu.Id;
+                <!-- Unikal ID yarat -->
+                if (menu.Children != null && menu.Children.Any())
+                {
+                    <li class="nav-item">
+                        <a class="nav-link collapsed"
+                           href="#"
+                           data-toggle="collapse"
+                           data-target="#@collapseId"
+                           aria-expanded="false"
+                           aria-controls="@collapseId">
+                            <i class="@menu.Icon"></i>
+                            <span>@menu.Title</span>
+                        </a>
+
+                        <div id="@collapseId"
+                             class="collapse"
+                             aria-labelledby="heading_@menu.Id"
+                             data-parent="#accordionSidebar">
+                            <div class="bg-white py-2 collapse-inner rounded">
+                                <h6 class="collapse-header">@menu.Title idarəetmə:</h6>
+
+                                @foreach (var child in menu.Children)
+                                {
+                                    if (child.PermissionKey == null || userPermissions.Contains(child.PermissionKey))
+                                    {
+                                        if (child.Url != null && child.Url.StartsWith("/Admin/"))
+                                        {
+                                            var parts = child.Url.Split('/', StringSplitOptions.RemoveEmptyEntries);
+                                            var controller = parts.Length > 1 ? parts[1] : "Home";
+                                            var action = parts.Length > 2 ? parts[2] : "Index";
+
+                                            <a class="collapse-item"
+                                               asp-area="Admin"
+                                               asp-controller="@controller"
+                                               asp-action="@action">
+                                                @child.Title
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a class="collapse-item" href="@child.Url">@child.Title</a>
+                                        }
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        @if (menu.Url != null && menu.Url.StartsWith("/Admin/"))
+                        {
+                            var parts = menu.Url.Split('/', StringSplitOptions.RemoveEmptyEntries);
+                            var controller = parts.Length > 1 ? parts[1] : "Home";
+                            var action = parts.Length > 2 ? parts[2] : "Index";
+
+                            <a class="nav-link"
+                               asp-area="Admin"
+                               asp-controller="@controller"
+                               asp-action="@action">
+                                <i class="@menu.Icon"></i>
+                                <span>@menu.Title</span>
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="nav-link" href="@menu.Url">
+                                <i class="@menu.Icon"></i>
+                                <span>@menu.Title</span>
+                            </a>
+                        }
+                    </li>
+                }
+            }
+        </ul>
+        <!-- End Sidebar -->
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <!-- Sidebar Toggle -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Admin</span>
+                                <img class="img-profile rounded-circle" src="~/admin/img/undraw_profile.svg" />
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                                <a class="dropdown-item" asp-controller="Account" asp-action="Logout">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+            </div>
+            <!-- End of Main Content -->
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto text-center">
+                    <span>Copyright © Admin Panel 2025</span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <script src="~/admin/vendor/jquery/jquery.min.js"></script>
+    <script src="~/admin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/admin/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="~/admin/js/sb-admin-2.min.js"></script>
+    @*<script src="~/admin/vendor/chart.js/Chart.min.js"></script>
+     <script src="~/admin/js/demo/chart-area-demo.js"></script>
+    <script src="~/admin/js/demo/chart-pie-demo.js"></script> *@
+
+    @RenderSection("scripts", false)
+</body>
+</html>

@@ -1,0 +1,55 @@
+﻿@model Slider
+@{
+    ViewData["Title"] = "Edit Slider";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <hr />
+
+    <form action="/Admin/Slider/Edit" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <!-- Yeni şəkil yükləmək -->
+        <div class="mb-3">
+            <label for="Photo" class="form-label">Yeni şəkil (əgər dəyişmək istəyirsənsə)</label>
+            <input id="Photo" name="Photo" type="file" class="form-control" />
+            <span asp-validation-for="Photo" class="text-danger"></span>
+        </div>
+
+        <!-- Cari şəkil göstərmək -->
+        <div class="mb-3">
+            <label>Hazırkı şəkil:</label><br />
+            <img src="~/assets/images/demoes/demo1/slider/@Model.Image" width="200" height="120" class="border rounded" />
+            <input type="hidden" name="Image" value="@Model.Image" />
+        </div>
+
+        <!-- TrendWord -->
+        <div class="mb-3">
+            <label for="TrendWord" class="form-label">Trend Word</label>
+            <input asp-for="TrendWord" class="form-control" />
+            <span asp-validation-for="TrendWord" class="text-danger"></span>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-3">
+            <label for="Price" class="form-label">Qiymət</label>
+            <input asp-for="Price" type="number" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <!-- Discount -->
+        <div class="mb-3">
+            <label for="DisCount" class="form-label">Endirim</label>
+            <input asp-for="DisCount" class="form-control" />
+            <span asp-validation-for="DisCount" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Yenilə</button>
+        <a href="/Admin/Slider/Index" class="btn btn-secondary ms-2">Geri</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

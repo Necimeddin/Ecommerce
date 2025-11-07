@@ -1,0 +1,35 @@
+﻿@model Slider
+@{
+    ViewData["Title"] = "Add New Slider";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <hr />
+
+    <form action="/Admin/Slider/Create" method="post" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label for="TrendWord" class="form-label">Trend Word</label>
+            <input id="TrendWord" name="TrendWord" class="form-control" value="@Model.TrendWord" />
+        </div>
+
+        <div class="mb-3">
+            <label for="DisCount" class="form-label">Discount</label>
+            <input id="DisCount" name="DisCount" class="form-control" value="@Model.DisCount" />
+        </div>
+
+        <div class="mb-3">
+            <label for="Price" class="form-label">Price</label>
+            <input id="Price" name="Price" type="number" min="0" class="form-control" value="@Model.Price" />
+        </div>
+
+        <div class="mb-3">
+            <label for="Photo" class="form-label">Slider Image</label>
+            <input id="Photo" name="Photo" type="file" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="/Admin/Slider/Index" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>

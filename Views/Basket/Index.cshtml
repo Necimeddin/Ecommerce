@@ -1,0 +1,81 @@
+﻿@model List<BasketItem>
+
+<div class="container my-5">
+    <h2>Your Basket</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Your basket is empty.</div>
+    }
+    else
+    {
+        <table class="table table-bordered text-center align-middle">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr data-id="@item.ProductId">
+                        <td><img src="~/assets/images/products/@item.Image" width="70" /></td>
+                        <td>@item.ProductName</td>
+                        <td>$@item.Price</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary decrease">−</button>
+                            <span class="mx-2 quantity">@item.Quantity</span>
+                            <button class="btn btn-sm btn-secondary increase">+</button>
+                        </td>
+                        <td class="subtotal">$@item.Subtotal</td>
+                        <td>
+                            <a asp-controller="Basket" asp-action="Remove" asp-route-id="@item.ProductId" class="btn btn-sm btn-danger">Remove</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="text-right">
+            <h4>Total: $<span id="totalPrice">@Model.Sum(x => x.Subtotal)</span></h4>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(".increase, .decrease").click(function () {
+            const row = $(this).closest("tr");
+            const productId = row.data("id");
+            const quantityElement = row.find(".quantity");
+            let currentQty = parseInt(quantityElement.text());
+            if ($(this).hasClass("increase")) currentQty++;
+            else if (currentQty > 1) currentQty--;
+            $.post("/Basket/UpdateQuantity",
+                { productId: productId, newQuantity: currentQty },
+                function (data) {
+                    if (data.success) {
+                        quantityElement.text(currentQty);
+                        row.find(".subtotal").text("$" + data.newSubtotal);
+                        $("#totalPrice").text(data.total);
+
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            icon: 'success',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                    } else {
+                        Swal.fire('Xəta', data.message, 'error');
+                    }
+                });
+        });
+    </script>
+}
