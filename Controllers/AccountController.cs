@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -100,8 +101,8 @@ namespace Yeni_Porto_Demo.Controllers
         [HttpGet]
         public async Task<IActionResult> Logout()
         {
-            await HttpContext.SignOutAsync();
-            return RedirectToAction("Login", "Account");
+            await HttpContext.SignOutAsync("CookieAuth");
+            return RedirectToAction("Login", "Account", new { area = "" });
         }
     }
 }

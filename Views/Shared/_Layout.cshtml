@@ -12,7 +12,6 @@
     <meta name="description" content="Porto - Bootstrap eCommerce Template">
     <meta name="author" content="SW-THEMES">
 
-    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="~/assets/images/icons/favicon.png">
 
 
@@ -31,10 +30,7 @@
         })(document);
     </script>
 
-    <!-- Plugins CSS File -->
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
-
-    <!-- Main CSS File -->
     <link rel="stylesheet" href="/assets/css/demo1.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/vendor/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/vendor/simple-line-icons/css/simple-line-icons.min.css">
@@ -56,9 +52,7 @@
                 <small>* Limited time only.</small>
                 <button title="Close (Esc)" type="button" class="mfp-close">×</button>
             </div>
-            <!-- End .container -->
         </div>
-        <!-- End .top-notice -->
 
         <header class="header home">
             <div class="header-top bg-primary text-uppercase">
@@ -74,9 +68,7 @@
                                     <li><a href="#"><i class="flag-fr flag mr-2"></i>FRA</a></li>
                                 </ul>
                             </div>
-                            <!-- End .header-menu -->
                         </div>
-                        <!-- End .header-dropown -->
 
                         <div class="header-dropdown ml-3 pl-1">
                             <a href="#">USD</a>
@@ -86,29 +78,26 @@
                                     <li><a href="#">USD</a></li>
                                 </ul>
                             </div>
-                            <!-- End .header-menu -->
                         </div>
-                        <!-- End .header-dropown -->
                     </div>
-                    <!-- End .header-left -->
 
                     <div class="header-right header-dropdowns ml-0 ml-sm-auto">
                         <p class="top-message mb-0 d-none d-sm-block">Welcome To Porto!</p>
+
                         <div class="header-dropdown dropdown-expanded mr-3">
                             <a href="#">Links</a>
                             <div class="header-menu">
                                 <ul>
-                                    <li><a href="dashboard.html">My Account</a></li>
-                                    <li><a href="demo1-contact.html">Contact Us</a></li>
-                                    <li><a href="wishlist.html">My Wishlist</a></li>
-                                    <li><a href="#">Site Map</a></li>
-                                    <li><a href="cart.html">Cart</a></li>
-                                    <li><a href="#" class="login-link">Log In</a></li>
+                                    <li><a href="@Url.Action("MyAccount", "Home")">My Account</a></li>
+                                    <li><a href="/Home/ContactUs">Contact Us</a></li>
+                                    <li><a href="@Url.Action("Index", "Wishlist")">My Wishlist</a></li>
+                                    <li><a href="@Url.Action("Index", "Basket")">Basket</a></li>
+                                    <li><a href="/Account/Login">Log In</a></li>
                                 </ul>
                             </div>
-                            <!-- End .header-menu -->
                         </div>
-                        <!-- End .header-dropown -->
+
+                        <span class="separator"></span>
 
                         <span class="separator"></span>
 
@@ -117,13 +106,9 @@
                             <a href="#" class="social-icon social-twitter icon-twitter ml-0" target="_blank"></a>
                             <a href="#" class="social-icon social-instagram icon-instagram ml-0" target="_blank"></a>
                         </div>
-                        <!-- End .social-icons -->
                     </div>
-                    <!-- End .header-right -->
                 </div>
-                <!-- End .container -->
             </div>
-            <!-- End .header-top -->
 
             <div class="header-middle text-dark sticky-header">
                 <div class="container">
@@ -135,48 +120,23 @@
                             <img src="~/assets/images/logo.png" width="111" height="44" alt="Porto Logo">
                         </a>
                     </div>
-                    <!-- End .header-left -->
-
                     <div class="header-right w-lg-max pl-2">
                         <div class="header-search header-icon header-search-inline header-search-category w-lg-max">
                             <a href="#" class="search-toggle" role="button"><i class="icon-search-3"></i></a>
-                            <form action="#" method="get">
+                            <form asp-controller="Product" asp-action="Search" method="get">
                                 <div class="header-search-wrapper">
                                     <input type="search" class="form-control" name="q" id="q" placeholder="Search..." required>
                                     <div class="select-custom">
-                                        <select id="cat" name="cat">
-                                            <option value="">All Categories</option>
-                                            <option value="4">Fashion</option>
-                                            <option value="12">- Women</option>
-                                            <option value="13">- Men</option>
-                                            <option value="66">- Jewellery</option>
-                                            <option value="67">- Kids Fashion</option>
-                                            <option value="5">Electronics</option>
-                                            <option value="21">- Smart TVs</option>
-                                            <option value="22">- Cameras</option>
-                                            <option value="63">- Games</option>
-                                            <option value="7">Home &amp; Garden</option>
-                                            <option value="11">Motors</option>
-                                            <option value="31">- Cars and Trucks</option>
-                                            <option value="32">- Motorcycles &amp; Powersports</option>
-                                            <option value="33">- Parts &amp; Accessories</option>
-                                            <option value="34">- Boats</option>
-                                            <option value="57">- Auto Tools &amp; Supplies</option>
-                                        </select>
+                                        @await Component.InvokeAsync("CategoryDropdown")
                                     </div>
-                                    <!-- End .select-custom -->
                                     <button class="btn icon-magnifier" type="submit"></button>
                                 </div>
-                                <!-- End .header-search-wrapper -->
                             </form>
                         </div>
-                        <!-- End .header-search -->
-
                         <div class="header-contact d-none d-lg-flex align-items-center pr-xl-5 mr-5 mr-xl-3 ml-5">
                             <i class="icon-phone-2"></i>
                             <h6 class="pt-1 line-height-1">Call us now<a href="tel:#" class="d-block text-dark ls-10 pt-1">+123 5678 890</a></h6>
                         </div>
-                        <!-- End .header-contact -->
 
                         @if (isAuthenticated)
                         {
@@ -203,23 +163,28 @@
                             </div>
                         }
 
-                        <a href="wishlist.html" class="header-icon"><i class="icon-wishlist-2"></i></a>
-
+                        <!-- WISHLIST -->
+                        <a href="@Url.Action("Index", "Wishlist")" class="header-icon position-relative" title="Wishlist">
+                            <i class="icon-heart"></i>
+                            @if (User.Identity.IsAuthenticated && ViewBag.WishlistCount != null && ViewBag.WishlistCount > 0)
+                            {
+                                <span class="wishlist-count badge-circle position-absolute"
+                                      style="top:-8px; right:-10px; background-color:red; color:white; font-size:0.75rem; padding:2px 6px; border-radius:50%;">
+                                    @ViewBag.WishlistCount
+                                </span>
+                            }
+                        </a>
+                        <!-- Basket -->
                         <div class="dropdown cart-dropdown">
                             <a href="@Url.Action("Index", "Basket")" title="Cart" class="cart-toggle">
                                 <i class="minicart-icon"></i>
                                 <span class="cart-count badge-circle">@ViewBag.BasketCount</span>
                             </a>
                         </div>
-                        <!-- End .dropdown -->
                     </div>
-                    <!-- End .header-right -->
                 </div>
-                <!-- End .container -->
             </div>
-            <!-- End .header-middle -->
         </header>
-        <!-- End .header -->
 
         <main class="main home">
             @RenderBody()
@@ -240,9 +205,7 @@
                                 <p class="m-b-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis nec vestibulum magna, et dapibus lacus. Duis nec vestibulum magna, et dapibus lacus.</p>
                                 <a href="#" class="read-more text-white">read more...</a>
                             </div>
-                            <!-- End .widget -->
                         </div>
-                        <!-- End .col-lg-3 -->
 
                         <div class="col-lg-3 col-sm-6 pb-4 pb-sm-0">
                             <div class="widget mb-2">
@@ -266,11 +229,8 @@
                                     <a href="#" class="social-icon social-twitter icon-twitter" target="_blank" title="Twitter"></a>
                                     <a href="#" class="social-icon social-linkedin fab fa-linkedin-in" target="_blank" title="Linkedin"></a>
                                 </div>
-                                <!-- End .social-icons -->
                             </div>
-                            <!-- End .widget -->
                         </div>
-                        <!-- End .col-lg-3 -->
 
                         <div class="col-lg-3 col-sm-6 pb-2 pb-sm-0">
                             <div class="widget">
@@ -289,9 +249,7 @@
                                     <li><a href="#">Privacy</a></li>
                                 </ul>
                             </div>
-                            <!-- End .widget -->
                         </div>
-                        <!-- End .col-lg-3 -->
 
                         <div class="col-lg-3 col-sm-6 pb-0">
                             <div class="widget mb-1 mb-sm-3">
@@ -312,15 +270,10 @@
                                     <a href="#">Winter</a>
                                 </div>
                             </div>
-                            <!-- End .widget -->
                         </div>
-                        <!-- End .col-lg-3 -->
                     </div>
-                    <!-- End .row -->
                 </div>
-                <!-- End .container -->
             </div>
-            <!-- End .footer-middle -->
 
             <div class="container">
                 <div class="footer-bottom d-sm-flex align-items-center">
@@ -338,11 +291,8 @@
                     </div>
                 </div>
             </div>
-            <!-- End .footer-bottom -->
         </footer>
-        <!-- End .footer -->
     </div>
-    <!-- End .page-wrapper -->
 
     <div class="loading-overlay">
         <div class="bounce-loader">
@@ -353,7 +303,6 @@
     </div>
 
     <div class="mobile-menu-overlay"></div>
-    <!-- End .mobil-menu-overlay -->
 
     <div class="mobile-menu-container">
         <div class="mobile-menu-wrapper">
@@ -461,7 +410,6 @@
                     <li><a href="login.html" class="login-link">Log In</a></li>
                 </ul>
             </nav>
-            <!-- End .mobile-nav -->
 
             <form class="search-wrapper mb-2" action="#">
                 <input type="text" class="form-control mb-0" placeholder="Search..." required />
@@ -477,9 +425,7 @@
                 </a>
             </div>
         </div>
-        <!-- End .mobile-menu-wrapper -->
     </div>
-    <!-- End .mobile-menu-container -->
 
     <div class="sticky-navbar">
         <div class="sticky-info">
@@ -535,17 +481,14 @@
                 </div>
             </div>
         </div>
-        <!-- End .newsletter-popup-content -->
 
         <button title="Close (Esc)" type="button" class="mfp-close">
             ×
         </button>
     </div>
-    <!-- End .newsletter-popup -->
 
     <a id="scroll-top" href="#top" title="Top" role="button"><i class="icon-angle-up"></i></a>
 
-    <!-- Plugins JS File -->
     <script data-cfasync="false" src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
     <script src="/assets/js/jquery.min.js"></script>
     <script src="/assets/js/plugins.min.js"></script>
@@ -556,13 +499,11 @@
 
     @RenderSection("Scripts", required: false)
 
-    <!-- Main JS File -->
     <script src="/assets/js/main.min.js"></script>
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"ecd4920e43e14654b78e65dbf8311922","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
     <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'997b43823aed9dc8',t:'MTc2MTk5ODc2MQ=='};var a=document.createElement('script');a.src='../../cdn-cgi/challenge-platform/h/g/scripts/jsd/b5237f8e6aad/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
     <script>
         $(document).ready(function () {
-            // Collapse linkləri üçün Bootstrap event-lərini aktiv et
             $('[data-toggle="collapse"]').on('click', function (e) {
                 var target = $(this).attr('data-target');
                 $(target).collapse('toggle');

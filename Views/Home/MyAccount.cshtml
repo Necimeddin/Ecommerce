@@ -1,0 +1,146 @@
+﻿@model User
+@{
+    ViewData["Title"] = "My Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <div class="container d-flex flex-column align-items-center">
+        <nav aria-label="breadcrumb" class="breadcrumb-nav">
+            <div class="container">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Home</a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Shop")">Shop</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">My Account</li>
+                </ol>
+            </div>
+        </nav>
+        <h1>My Account</h1>
+    </div>
+</div>
+
+<div class="container account-container custom-account-container">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="sidebar widget widget-dashboard mb-lg-0 mb-3 col-lg-3 order-0">
+            <h2 class="text-uppercase">My Account</h2>
+            <ul class="nav nav-tabs list flex-column mb-0" role="tablist">
+                <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#dashboard">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#order">Orders</a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#address">Addresses</a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#edit">Account Details</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Wishlist")">Wishlist</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("Logout", "Account")">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Content -->
+        <div class="col-lg-9 order-lg-last order-1 tab-content">
+            <!-- Dashboard Tab -->
+            <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+                <div class="dashboard-content">
+                    <p>
+                        Hello <strong class="text-dark">@Model.Username</strong>!
+                        (not <strong class="text-dark">@Model.Username</strong>?
+                        <a href="@Url.Action("Logout", "Account")" class="btn btn-link">Log out</a>)
+                    </p>
+
+                    <p>
+                        From your account dashboard you can view your
+                        <a class="account-link" href="#order">recent orders</a>,
+                        manage your
+                        <a class="account-link" href="#address">shipping and billing addresses</a>,
+                        and
+                        <a class="account-link" href="#edit">edit your password and account details</a>.
+                    </p>
+
+                    <style>
+                        .account-link {
+                            color: #007bff;
+                            text-decoration: underline;
+                        }
+
+                            .account-link:hover {
+                                color: #0056b3;
+                                text-decoration: none;
+                            }
+                    </style>
+
+                    <div class="row row-lg mt-4">
+                        <div class="col-6 col-md-4 text-center">
+                            <a class="link-to-tab" href="#order"><i class="sicon-social-dropbox display-4"></i></a>
+                            <h6 class="mt-2">ORDERS</h6>
+                        </div>
+                        <div class="col-6 col-md-4 text-center">
+                            <a class="link-to-tab" href="#address"><i class="sicon-location-pin display-4"></i></a>
+                            <h6 class="mt-2">ADDRESSES</h6>
+                        </div>
+                        <div class="col-6 col-md-4 text-center">
+                            <a class="link-to-tab" href="#edit"><i class="icon-user-2 display-4"></i></a>
+                            <h6 class="mt-2">ACCOUNT DETAILS</h6>
+                        </div>
+                        <div class="col-6 col-md-4 text-center">
+                            <a href="@Url.Action("Index", "Wishlist")"><i class="sicon-heart display-4"></i></a>
+                            <h6 class="mt-2">WISHLIST</h6>
+                        </div>
+                        <div class="col-6 col-md-4 text-center">
+                            <a href="@Url.Action("Logout", "Account")"><i class="sicon-logout display-4"></i></a>
+                            <h6 class="mt-2">LOGOUT</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div class="tab-pane fade" id="order" role="tabpanel">
+                <h4 class="mb-3">Your Orders</h4>
+                <table class="table table-bordered text-left">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="text-center">No orders have been made yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Addresses Tab -->
+            <div class="tab-pane fade" id="address" role="tabpanel">
+                <h4 class="mb-3">Addresses</h4>
+                <p>You have not set up any addresses yet.</p>
+            </div>
+
+            <!-- Account Details Tab -->
+            <div class="tab-pane fade" id="edit" role="tabpanel">
+                <h4 class="mb-3">Account Details</h4>
+                <form>
+                    <div class="mb-3">
+                        <label>Username</label>
+                        <input type="text" class="form-control" value="@Model.Username" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="email" class="form-control" value="@Model.Email" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label>New Password</label>
+                        <input type="password" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label>Confirm New Password</label>
+                        <input type="password" class="form-control" />
+                    </div>
+                    <button class="btn btn-dark" type="submit">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

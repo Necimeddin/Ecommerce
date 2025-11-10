@@ -43,5 +43,6 @@ namespace Yeni_Porto_Demo.ViewModels
         public List<string> Sizes { get; set; } = new List<string>();
 
         public List<Product> RelatedProducts { get; set; }
+
     }
 }

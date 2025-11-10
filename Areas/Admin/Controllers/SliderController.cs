@@ -114,7 +114,6 @@ namespace Yeni_Porto_Demo.Areas.Admin.Controllers
             sliderDb.Price = slider.Price;
             sliderDb.TrendWord = slider.TrendWord;
             sliderDb.DisCount = slider.DisCount;
-
             await _dbContext.SaveChangesAsync();
             return Redirect("/Admin/Slider/Index");
         }

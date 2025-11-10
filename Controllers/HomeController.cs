@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Yeni_Porto_Demo.Models;
 using Yeni_Porto_Demo.ViewModels;
@@ -32,6 +34,37 @@ namespace Yeni_Porto_Demo.Controllers
                 LatestProducts = await _dbContext.Products.Include(p => p.Category).OrderByDescending(p => p.Id).Take(3).ToListAsync()
             };
             return View(vm);
+        }
+
+        [Authorize]
+        public async Task<IActionResult> MyAccount()
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            if (email == null)
+            {
+                return RedirectToAction("Login");
+            }
+            var user = await _dbContext.Users.Include(u => u.UserRoles).ThenInclude(ur => ur.Role).FirstOrDefaultAsync(u => u.Email == email);
+            if (user == null)
+            {
+                return RedirectToAction("Login");
+            }
+            return View(user);
+        }
+
+        public IActionResult ContactUs()
+        {
+            return View();
+        }
+
+        public IActionResult Blog()
+        {
+            return View();
+        }
+
+        public IActionResult AboutUs()
+        {
+            return View();
         }
     }
 }

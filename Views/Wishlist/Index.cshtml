@@ -1,0 +1,55 @@
+﻿@using Yeni_Porto_Demo.ViewModels
+@model List<WishlistItemVM>
+
+<div class="page-header text-center">
+    <div class="container">
+        <h1>My Wishlist</h1>
+    </div>
+</div>
+
+<div class="container mt-4">
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Your wishlist is empty.</div>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><img src="~/assets/images/products/@item.Image" width="80" /></td>
+                        <td>@item.Name</td>
+                        <td>$@item.Price</td>
+                        <td>
+                            <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId"
+                               class="btn btn-sm btn-primary">Details</a>
+
+                            <form asp-controller="Basket" asp-action="Add" method="post" class="d-inline">
+                                <input type="hidden" name="ProductId" value="@item.ProductId" />
+                                <input type="hidden" name="Name" value="@item.Name" />
+                                <input type="hidden" name="Price" value="@item.Price" />
+                                <input type="hidden" name="Image" value="@item.Image" />
+                                <button type="submit" class="btn btn-sm btn-dark">Add to Basket</button>
+                            </form>
+
+                            <form asp-controller="Wishlist" asp-action="Remove" method="post" class="d-inline">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

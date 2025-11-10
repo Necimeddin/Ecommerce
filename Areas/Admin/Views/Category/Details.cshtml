@@ -1,0 +1,28 @@
+﻿@model Category
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<h2>Category Details</h2>
+
+<div>
+    <h4>@Model.Name</h4>
+</div>
+
+@if (Model.Products != null && Model.Products.Any())
+{
+    <h5>Products in this Category:</h5>
+    <ul>
+        @foreach (var p in Model.Products)
+        {
+            <li>@p.Name</li>
+        }
+    </ul>
+}
+else
+{
+    <p><em>No products in this category.</em></p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

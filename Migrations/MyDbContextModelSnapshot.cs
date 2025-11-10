@@ -205,6 +205,14 @@ namespace Yeni_Porto_Demo.Migrations
                             PermissionKey = "Product.Delete",
                             Title = "Delete Product",
                             Url = "/Admin/Product/Delete"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Icon = "fas fa-fw fa-tags",
+                            PermissionKey = "Category.Index",
+                            Title = "Category",
+                            Url = "/Admin/Category/Index"
                         });
                 });
 
@@ -276,6 +284,30 @@ namespace Yeni_Porto_Demo.Migrations
                             Id = 8,
                             Key = "Product.Delete",
                             Name = "Delete Product"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Key = "Category.Index",
+                            Name = "All Category"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Key = "Category.Create",
+                            Name = "Add Category"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Key = "Category.Edit",
+                            Name = "Edit Category"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Key = "Category.Delete",
+                            Name = "Delete Category"
                         });
                 });
 

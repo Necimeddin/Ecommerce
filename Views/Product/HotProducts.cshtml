@@ -1,0 +1,22 @@
+﻿@using Yeni_Porto_Demo.ViewModels
+@model SliderCategoryProductVM
+
+<div class="container my-5">
+    <h2 class="mb-4">Hot Products</h2>
+
+    <div class="row">
+        @foreach (var item in Model.Products)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="product text-center">
+                    <a href="@Url.Action("Details", "Product", new { id = item.Id })">
+                        <img src="@Url.Content("~/assets/images/products/" + item.Image)" alt="@item.Name" class="img-fluid" />
+                    </a>
+                    <h5 class="mt-2">@item.Name</h5>
+                    <p class="text-muted">@item.Category?.Name</p>
+                    <span class="price">$@item.Price</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>

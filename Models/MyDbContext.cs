@@ -124,6 +124,26 @@ namespace Yeni_Porto_Demo.Models
                 new Menu { Id = 11, Title = "Edit Product", Url = "/Admin/Product/Edit", ParentId = 2, PermissionKey = "Product.Edit" },
                 new Menu { Id = 12, Title = "Delete Product", Url = "/Admin/Product/Delete", ParentId = 2, PermissionKey = "Product.Delete" }
             );
+
+            // CATEGORY PERMISSIONLAR
+            modelBuilder.Entity<Permission>().HasData(
+                new Permission { Id = 15, Name = "All Category", Key = "Category.Index" },
+                new Permission { Id = 16, Name = "Add Category", Key = "Category.Create" },
+                new Permission { Id = 17, Name = "Edit Category", Key = "Category.Edit" },
+                new Permission { Id = 18, Name = "Delete Category", Key = "Category.Delete" }
+            );
+
+            modelBuilder.Entity<Menu>().HasData(
+                new Menu
+                {
+                    Id = 16,
+                    Title = "Category",
+                    Url = "/Admin/Category/Index",
+                    Icon = "fas fa-fw fa-tags",
+                    PermissionKey = "Category.Index",
+                    ParentId = null
+                }
+            );
         }
     }
 }

@@ -1,0 +1,23 @@
+﻿@using Yeni_Porto_Demo.ViewModels
+@model SliderCategoryProductVM
+
+<div class="container my-5">
+    <h2>@Model.Products.FirstOrDefault()?.Category?.Name məhsulları</h2>
+
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-md-3 col-sm-6">
+                <div class="product">
+                    <figure>
+                        <img src="~/assets/images/products/@product.Image" alt="@product.Name" class="img-fluid" />
+                    </figure>
+                    <div class="product-body">
+                        <h3 class="product-title">@product.Name</h3>
+                        <div class="product-price">$@product.Price</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

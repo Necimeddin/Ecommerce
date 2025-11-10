@@ -1,0 +1,16 @@
+﻿@using Yeni_Porto_Demo.ViewModels
+@model SliderCategoryProductVM
+
+<li>
+    <a href="#"><i class="sicon-badge"></i> Categories</a>
+    <ul class="submenu">
+        @foreach (var category in Model.Categories)
+        {
+            <li>
+                <a href="@Url.Action("ByCategory", "Product", new { categoryId = category.Id })">
+                    @category.Name
+                </a>
+            </li>
+        }
+    </ul>
+</li>
