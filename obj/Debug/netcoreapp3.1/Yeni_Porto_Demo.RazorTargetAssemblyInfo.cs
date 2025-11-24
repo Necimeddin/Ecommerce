@@ -17,7 +17,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyProductAttribute("Yeni_Porto_Demo")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cfdb681c0356cbdaab8f46ca8686822bca4a3d8a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+251fd2f5dbada477aa6c56b13cb0aaff4c209a98")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Yeni_Porto_Demo.Views")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
 

@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Yeni_Porto_Demo.Models;
 using Yeni_Porto_Demo.ViewModels;
@@ -22,17 +23,29 @@ namespace Yeni_Porto_Demo.Controllers
         {
             var product = await _dbcontext.Products.Include(p => p.Category).Include(p => p.ProductImages).FirstOrDefaultAsync(p => p.Id == id);
             if (product == null) return NotFound();
-            // Əsas şəkil (Home-dakı)
-            var mainImage = product.Image;
-            // Əlavə şəkillər və thumbnail-lər
-            var images = new List<string>();
-            var thumbnails = new List<string>();
-            foreach (var productImage in product.ProductImages)
+            // Home-da göstərilən şəkil əsas olaraq istifadə olunur
+            var homeImage = product.Image; // Home-da göstərilən şəkil
+            var allImages = new List<string>();
+            // Home şəkilinin tam URL-i
+            var homeImageUrl = "/assets/images/demoes/demo1/products/" + homeImage;
+            allImages.Add(homeImageUrl);
+            foreach (var img in product.ProductImages)
             {
-                images.Add(productImage.ImageUrl);
-                thumbnails.Add(productImage.ImageUrl);
+                // Database-dəki şəkillərin URL-i
+                var imgUrl = "/assets/images/products/" + img.ImageUrl;
+                if (imgUrl != homeImageUrl) allImages.Add(imgUrl);
             }
-            var relatedProducts = await _dbcontext.Products.Include(p => p.ProductImages).Where(p => p.CategoryId == product.CategoryId && p.Id != product.Id).Take(5).ToListAsync();
+            var reviews = await _dbcontext.Reviews
+                .Where(r => r.ProductId == id)
+                .OrderByDescending(r => r.Date)
+                .ToListAsync();
+
+            var relatedProducts = await _dbcontext.Products
+                .Include(p => p.ProductImages)
+                .Where(p => p.CategoryId == product.CategoryId && p.Id != product.Id)
+                .Take(5)
+                .ToListAsync();
+
             var vm = new ProductDetailsVM
             {
                 Id = product.Id,
@@ -41,11 +54,8 @@ namespace Yeni_Porto_Demo.Controllers
                 Price = product.Price,
                 OldPrice = product.OldPrice,
                 StockCount = product.StockCount,
-                // Əsas şəkil Home-da göstərilən yoldan gələcək
-                Image = mainImage,
-                //Qalan şəkillər ProductImages-dən gələcək
-                Images = images,
-                Thumbnails = thumbnails,
+                Images = allImages,    
+                Thumbnails = allImages,
                 IsHot = product.IsHot,
                 IsSale = product.IsSale,
                 DiscountPercent = product.DiscountPercent,
@@ -57,30 +67,51 @@ namespace Yeni_Porto_Demo.Controllers
                 CategoryName = product.Category?.Name,
                 Colors = new List<string> { "Red", "Blue", "Green" },
                 Sizes = new List<string> { "S", "M", "L", "XL" },
-                Reviews = new List<ReviewVM>
-        {
-            new ReviewVM
-            {
-                Name = "Joe Doe",
-                Email = "joe@example.com",
-                Comment = "Excellent.",
-                Rating = 60,
-                Date = DateTime.Now,
-                Image = "/assets/images/clients/client-1.jpg"
-            },
-            new ReviewVM
-            {
-                Name = "Jane Doe",
-                Email = "jane@example.com",
-                Comment = "Could be better.",
-                Rating = 50,
-                Date = DateTime.Now,
-                Image = "/assets/images/clients/client-3.jpg"
-            }
-        },
+                Reviews = reviews.Select(r => new ReviewVM
+                {
+                    ProductId = r.ProductId,
+                    Name = r.Name,
+                    Email = r.Email,
+                    Comment = r.Comment,
+                    Rating = r.Rating,
+                    Date = r.Date,
+                    Image = string.IsNullOrEmpty(r.Image) ? "/assets/images/clients/client1.png" : r.Image
+                }).ToList(),
                 RelatedProducts = relatedProducts
             };
             return View(vm);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddReview(ReviewVM review)
+        {
+            if (!User.Identity.IsAuthenticated)
+            {
+                TempData["ErrorMessage"] = "Rəy yazmaq üçün əvvəlcə Log in olmalısınız!";
+                return RedirectToAction("Login", "Account");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                TempData["ErrorMessage"] = "Məlumat düzgün daxil edilməyib.";
+                return RedirectToAction("Details", new { id = review.ProductId });
+            }
+            string userName = User.Identity.Name ?? "Anonymous";
+            string? userEmail = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
+            var newReview = new Review
+            {
+                ProductId = review.ProductId,
+                Name = userName,
+                Email = userEmail ?? "noemail@example.com",
+                Comment = review.Comment,
+                Rating = review.Rating,
+                Date = DateTime.Now,
+                Image = "/assets/images/clients/default.jpg"
+            };
+            _dbcontext.Reviews.Add(newReview);
+            await _dbcontext.SaveChangesAsync();
+            TempData["SuccessMessage"] = "Rəyiniz uğurla əlavə olundu!";
+            return RedirectToAction("Details", new { id = review.ProductId });
         }
 
         public async Task<IActionResult> ByCategory(int categoryId)

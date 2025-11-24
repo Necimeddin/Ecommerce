@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace Yeni_Porto_Demo.Models
 {
@@ -10,6 +11,7 @@ namespace Yeni_Porto_Demo.Models
         public string Name { get; set; }
         [StringLength(255)]
         //public string Description { get; set; }
+        [JsonIgnore]
         public ICollection<Product> Products { get; set; }
     }
 }

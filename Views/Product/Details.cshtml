@@ -3,6 +3,14 @@
 @using Yeni_Porto_Demo.ViewModels
 @model ProductDetailsVM
 
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
 <div class="container">
     <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="breadcrumb-nav">
@@ -20,22 +28,12 @@
             <div class="col-lg-5 col-md-6 product-single-gallery">
                 <div class="product-slider-container">
                     <div class="product-single-carousel owl-carousel owl-theme show-nav-hover">
-                        <!--Main image (Home-da kliklənən) -->
-                        <div class="product-item">
-                            <img class="product-single-image"
-                                 src="@Url.Content("~/assets/images/demoes/demo1/products/" + Model.Image)"
-                                 data-zoom-image="@Url.Content("~/assets/images/demoes/demo1/products/" + Model.Image)"
-                                 width="468" height="468"
-                                 alt="@Model.Name" />
-                        </div>
-
-                        <!-- Qalan şəkillər -->
-                        @foreach (var image in Model.Images)
+                        @foreach (var img in Model.Images)
                         {
                             <div class="product-item">
                                 <img class="product-single-image"
-                                     src="@Url.Content("~/assets/images/products/" + image)"
-                                     data-zoom-image="@Url.Content("~/assets/images/products/" + image)"
+                                     src="@img"
+                                     data-zoom-image="@img"
                                      width="468" height="468"
                                      alt="@Model.Name" />
                             </div>
@@ -43,12 +41,12 @@
                     </div>
 
                     <div class="prod-thumbnail owl-dots">
-                        @foreach (var thumb in Model.Thumbnails)
+                        @foreach (var img in Model.Thumbnails)
                         {
                             <div class="owl-dot">
-                                <img src="@Url.Content("~/assets/images/products/" + thumb)"
-                                     data-image="@Url.Content("~/assets/images/products/" + thumb)"
-                                     data-zoom-image="@Url.Content("~/assets/images/products/" + thumb)"
+                                <img src="@img"
+                                     data-image="@img"
+                                     data-zoom-image="@img"
                                      width="110" height="110"
                                      alt="product-thumbnail" />
                             </div>
@@ -56,7 +54,6 @@
                     </div>
                 </div>
             </div>
-
             <!-- Product Details -->
             <div class="col-lg-7 col-md-6 product-single-details">
                 <h1 class="product-title">@Model.Name</h1>
@@ -322,7 +319,6 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     <div class="comment-content mt-1">
                                         <p>@review.Comment</p>
                                     </div>
@@ -332,46 +328,39 @@
                     </div>
 
                     <!-- Add Review Form -->
-                    <div class="add-product-review mt-3">
-                        <h3 class="review-title">Add a review</h3>
-                        <form asp-action="AddReview" method="post">
-                            <div class="form-group">
-                                <label>Name</label>
-                                <input type="text" name="Name" class="form-control" required />
-                            </div>
-                            <div class="form-group">
-                                <label>Email</label>
-                                <input type="email" name="Email" class="form-control" required />
-                            </div>
-                            <div class="form-group">
-                                <label>Comment</label>
-                                <textarea name="Comment" class="form-control" rows="4" required></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label>Rating</label>
-                                <select name="Rating" class="form-control">
-                                    <option value="20">1 Star</option>
-                                    <option value="40">2 Stars</option>
-                                    <option value="60">3 Stars</option>
-                                    <option value="80">4 Stars</option>
-                                    <option value="100">5 Stars</option>
-                                </select>
-                            </div>
-                            <button type="submit" class="btn btn-primary">Submit Review</button>
-                        </form>
-                    </div>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="add-product-review mt-3">
+                            <h3 class="review-title">Add a review</h3>
+                            <form asp-action="AddReview" method="post">
+                                <input type="hidden" name="ProductId" value="@Model.Id" />
+                                <div class="form-group">
+                                    <label for="Comment">Your Comment</label>
+                                    <textarea name="Comment" class="form-control" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="Rating">Rating (1–100)</label>
+                                    <input type="number" name="Rating" min="1" max="100" class="form-control" required />
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit Review</button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning mt-3">
+                            Rəy yazmaq üçün  <a href="@Url.Action("Login", "Account")"> daxil olun</a>.
+                        </div>
+                    }
                 </div>
             </div>
-
         </div>
     </div>
-
 
     @if (Model.RelatedProducts != null && Model.RelatedProducts.Any())
     {
         <div class="products-section pt-0">
             <h2 class="section-title">Related Products</h2>
-
             <div class="products-slider 5col owl-carousel owl-theme dots-top dots-small">
                 @foreach (var item in Model.RelatedProducts)
                 {

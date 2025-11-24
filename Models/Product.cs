@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace Yeni_Porto_Demo.Models
 {
@@ -19,8 +20,10 @@ namespace Yeni_Porto_Demo.Models
         public int StockCount { get; set; }
         public string Image { get; set; }
         [NotMapped]
+        [JsonIgnore]
         public IFormFile Photo { get; set; } //esas sekil ucun
         [NotMapped]
+        [JsonIgnore]
         public List<IFormFile> Photos { get; set; }//altdaki sekiler ucun
 
         //public string HoverImage { get; set; }
